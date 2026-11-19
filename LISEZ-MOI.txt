@@ -1,9 +1,11 @@
 ATHLETIX V2 — publication GitHub Pages
-1. Décompressez le ZIP.
-2. Dans le dépôt GitHub athletix, remplacez les anciens fichiers par TOUS les fichiers de ce dossier à la racine.
-3. Conservez Settings > Pages > Deploy from a branch > main > /(root).
-4. Attendez la fin de GitHub Actions, puis rechargez https://mikhael0711.github.io/Athletix/
-5. Sur Android Chrome : menu ⋮ > Installer l'application / Ajouter à l'écran d'accueil.
-Le service worker met en cache l'application pour une utilisation hors ligne après le premier chargement.
-Les données sont stockées localement dans le navigateur/appareil. Exportez régulièrement votre sauvegarde JSON.
-Aucun compte, abonnement ou service payant. Pas de synchronisation cloud, pas de connexion automatique RENPHO/Fitbit/Health Connect.
+
+1. Décompresser l'archive.
+2. Remplacer les fichiers du dépôt GitHub par le contenu de ce dossier, à la racine (index.html, manifest.webmanifest, sw.js, icon.svg).
+3. Conserver le dépôt et le chemin du site identiques. GitHub Pages publiera après quelques minutes.
+4. Ouvrir https://mikhael0711.github.io/Athletix/ dans Chrome Android puis menu ⋮ > Installer l'application / Ajouter à l'écran d'accueil.
+
+Les programmes existants sont remplacés par les 5 programmes du fichier entrainements.xlsx (42 exercices).
+Pour chaque exercice, la séance préremplit les poids et répétitions de chaque série à partir du fichier Excel. Les champs restent modifiables avant l'enregistrement.
+
+Important : les données personnelles déjà enregistrées dans le navigateur restent normalement dans son stockage local, car la clé localStorage est conservée. Exporter une sauvegarde JSON avant toute mise à jour reste recommandé.
