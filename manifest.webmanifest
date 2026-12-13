@@ -1,18 +1,12 @@
 {
-  "name": "ATHLETIX – Suivi sportif",
+  "name": "ATHLETIX - Suivi sportif",
   "short_name": "ATHLETIX",
+  "description": "Suivi gratuit de la musculation, du running et de la composition corporelle",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#090e1b",
   "theme_color": "#0b1020",
-  "description": "Suivi sportif personnel, gratuit et utilisable hors ligne.",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "orientation": "portrait",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
