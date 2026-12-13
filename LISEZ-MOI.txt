@@ -1,10 +1,6 @@
-ATHLETIX V5.1 — correctif d'affichage mobile
+ATHLETIX V5.2 — diagnostic et correction Progression mobile
 
-Mise à jour :
-1. Remplacer les fichiers du dépôt GitHub par ceux de ce dossier.
-2. Conserver les noms : index.html, sw.js, manifest.webmanifest, icon.svg.
-3. Ne pas supprimer les données du navigateur et ne pas désinstaller l'application.
-4. Après publication, fermer complètement ATHLETIX sur le téléphone puis la rouvrir.
-5. Les données restent dans le stockage local existant (clé athletix_v1_store).
-
-Cette version conserve la structure des données et la clé de stockage de V5.
+Remplacer dans le dépôt GitHub : index.html, sw.js, manifest.webmanifest, icon.svg.
+Ne pas effacer les données du navigateur, ne pas désinstaller l'application.
+Cette version conserve la clé de stockage athletix_v1_store.
+Les analyses sont désormais isolées : une erreur dans un graphique ne masque plus les autres blocs. Si une analyse échoue, son message technique est affiché dans cette section.

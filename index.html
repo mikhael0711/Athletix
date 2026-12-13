@@ -266,31 +266,40 @@ function latestWeight(){let b=store.body.slice().sort((a,b)=>String(b.date).loca
 function addGoal(){let name=$('#goalName').value.trim(),target=Number($('#goalTarget').value);if(!name||!target){toast('Renseigne un nom et une cible');return;}store.goals.push({name,type:$('#goalType').value,current:Number($('#goalCurrent').value)||0,target,unit:$('#goalUnit').value});save();toast('Objectif ajouté');render();}
 function deleteGoal(i){store.goals.splice(i,1);save();render();}
 function progress(m){
-  const sessions=Array.isArray(store.sessions)?store.sessions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))):[];
+  const sessions=Array.isArray(store.sessions)?store.sessions.slice():[];
   const strengths=sessions.filter(s=>s.type==='strength');
   const runs=sessions.filter(s=>s.type==='running');
   const km=runs.reduce((a,s)=>a+(Number(s.distance)||0),0);
+  const recent=sessions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const stats=`<div class="grid">
     <div class="card"><div class="label">Séances enregistrées</div><div class="metric">${sessions.length}</div></div>
     <div class="card"><div class="label">Musculation</div><div class="metric">${strengths.length}</div></div>
     <div class="card"><div class="label">Running</div><div class="metric">${runs.length}</div></div>
     <div class="card"><div class="label">Distance cumulée</div><div class="metric">${km.toFixed(1)} km</div></div>
   </div>`;
-  const history=card('Historique détaillé des séances',sessions.length?sessions.map(s=>{
+  const history=card('Historique détaillé des séances',recent.length?recent.map(s=>{
     const i=store.sessions.indexOf(s);
     return `<div class="exercise"><div class="row"><div><b>${esc(s.name||'Séance')}</b><div class="muted small">${fmt(s.date)} · ${s.type==='running'?'Running':'Musculation'}</div></div><span class="badge2">${s.type==='running'?esc(s.distance)+' km':(s.exercises||[]).length+' exercices'}</span></div><div class="nav" style="margin-top:8px"><button class="ghost" onclick="detailSession(${i})">Consulter le détail</button><button class="btn" onclick="editSession(${i})">✎ Modifier</button></div></div>`;
   }).join(''):'<p class="muted">Aucune séance enregistrée.</p>');
-  /* Toujours afficher les statistiques et l'historique, même si un graphique rencontre une erreur. */
   m.innerHTML=stats;
-  try{
-    m.innerHTML+=strengthAnalytics()+runningAnalytics()+history+card('Comparaison des cycles',cycleComparison());
-    drawStrengthChart();
-  }catch(err){
-    console.error('ATHLETIX Progression analytics:',err);
-    m.innerHTML+=card('Analyses détaillées momentanément indisponibles',
-      '<p class="muted">Les statistiques principales et ton historique restent accessibles. Un graphique ou une analyse a rencontré un problème d’affichage sur cet appareil.</p>');
-    m.innerHTML+=history;
-  }
+  const safeSection=(label,fn)=>{
+    try{return fn();}
+    catch(err){
+      console.error('ATHLETIX V5.2 — '+label,err);
+      const msg=String(err&&err.message?err.message:err).slice(0,180);
+      return card(label,'<p class="muted">Cette analyse n’a pas pu être calculée sur cet appareil.</p><p class="small muted">Détail technique : '+esc(msg)+'</p>');
+    }
+  };
+  m.innerHTML+=safeSection('Musculation · Vue d’ensemble',strengthAnalytics);
+  m.innerHTML+=safeSection('Running · Vue d’ensemble',runningAnalytics);
+  m.innerHTML+=safeSection('Comparaison des cycles',()=>cycleComparison());
+  m.innerHTML+=safeSection('Analyse de progression par exercice',()=>{
+    const names=[...new Set(strengths.flatMap(s=>(s.exercises||[]).map(e=>e.name).filter(Boolean)))].sort();
+    const options=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    return card('Évolution de la force',`<div class="field"><label>Analyser un exercice</label><select id="strengthExercise" onchange="drawStrengthChart()"><option value="">Choisir un exercice…</option>${options}</select></div><div id="strengthChart"></div><div id="strengthSummary" class="muted small"></div>`);
+  });
+  m.innerHTML+=history;
+  safeSection('Graphique de progression',()=>{drawStrengthChart();return '';});
 }
 function cycleComparison(){let names=[...new Set(store.sessions.filter(s=>s.type==='strength').map(s=>s.name))];if(!names.length)return '<p class="muted">Enregistre plusieurs occurrences d’une même séance pour comparer tes cycles.</p>';let html=names.map(name=>{let matches=store.sessions.filter(s=>s.type==='strength'&&s.name===name).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(matches.length<2)return '';let summary=s=>({volume:(s.exercises||[]).reduce((a,e)=>a+exAllSets(e).reduce((b,x)=>b+x.weight*x.reps,0),0),sets:(s.exercises||[]).reduce((a,e)=>a+exAllSets(e).length,0)});let a=summary(matches.at(-2)),b=summary(matches.at(-1)),diff=a.volume?((b.volume-a.volume)/a.volume*100):0;return `<div class="exercise"><b>${esc(name)}</b><div class="statline"><span>${fmt(matches.at(-2).date)} → ${fmt(matches.at(-1).date)}</span><b>${diff>=0?'+':''}${diff.toFixed(1)} % volume</b></div><div class="muted small">${Math.round(a.volume)} → ${Math.round(b.volume)} kg·reps · ${a.sets} → ${b.sets} séries</div></div>`;}).join('');return html||'<p class="muted">Il faut au moins deux séances portant le même nom.</p>';}
 function home(m){let bodyLast=store.body.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).at(-1),now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));let weekly=store.sessions.filter(s=>String(s.date)>=start.toISOString().slice(0,10)),km=weekly.filter(s=>s.type==='running').reduce((a,s)=>a+(Number(s.distance)||0),0);m.innerHTML=`<div class="grid"><div class="card"><div class="label">Séances enregistrées</div><div class="metric">${store.sessions.length}</div></div><div class="card"><div class="label">Cette semaine</div><div class="metric">${weekly.length}</div><div class="label">${km.toFixed(1)} km running</div></div><div class="card"><div class="label">Poids récent</div><div class="metric">${bodyLast?.weight?esc(bodyLast.weight)+' kg':'—'}</div></div><div class="card"><div class="label">Records personnels</div><div class="metric">${v5Records().length}</div></div></div>`+card('Démarrage rapide',`<div class="two"><button class="btn" onclick="go('Séance du jour')">＋ Enregistrer une séance</button><button class="ghost" onclick="go('Bilan & objectifs')">Voir mon bilan</button></div>`)+card('Dernières séances',store.sessions.length?store.sessions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5).map(s=>{let i=store.sessions.indexOf(s);return `<div class="statline"><span>${esc(s.name)} <span class="muted small">· ${fmt(s.date)}</span></span><button class="ghost" onclick="detailSession(${i})">Voir</button></div>`;}).join(''):'<p class="muted">Aucune séance enregistrée.</p>')+card('Raccourcis',`<div class="nav"><button class="ghost" onclick="go('Progression')">Progression & historique</button><button class="ghost" onclick="go('Corps')">Mesures corporelles</button><button class="ghost" onclick="go('Données')">Sauvegarde & santé connectée</button></div>`);}
