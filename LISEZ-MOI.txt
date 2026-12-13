@@ -1,11 +1,10 @@
-ATHLETIX V2 — publication GitHub Pages
+ATHLETIX V5.1 — correctif d'affichage mobile
 
-1. Décompresser l'archive.
-2. Remplacer les fichiers du dépôt GitHub par le contenu de ce dossier, à la racine (index.html, manifest.webmanifest, sw.js, icon.svg).
-3. Conserver le dépôt et le chemin du site identiques. GitHub Pages publiera après quelques minutes.
-4. Ouvrir https://mikhael0711.github.io/Athletix/ dans Chrome Android puis menu ⋮ > Installer l'application / Ajouter à l'écran d'accueil.
+Mise à jour :
+1. Remplacer les fichiers du dépôt GitHub par ceux de ce dossier.
+2. Conserver les noms : index.html, sw.js, manifest.webmanifest, icon.svg.
+3. Ne pas supprimer les données du navigateur et ne pas désinstaller l'application.
+4. Après publication, fermer complètement ATHLETIX sur le téléphone puis la rouvrir.
+5. Les données restent dans le stockage local existant (clé athletix_v1_store).
 
-Les programmes existants sont remplacés par les 5 programmes du fichier entrainements.xlsx (42 exercices).
-Pour chaque exercice, la séance préremplit les poids et répétitions de chaque série à partir du fichier Excel. Les champs restent modifiables avant l'enregistrement.
-
-Important : les données personnelles déjà enregistrées dans le navigateur restent normalement dans son stockage local, car la clé localStorage est conservée. Exporter une sauvegarde JSON avant toute mise à jour reste recommandé.
+Cette version conserve la structure des données et la clé de stockage de V5.
