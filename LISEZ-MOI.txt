@@ -1,7 +1,5 @@
-ATHLETIX V6 – version web installable (PWA)
+ATHLETIX V6.1 — Correctif ciblé du chronomètre
 
-Installation GitHub Pages : remplace les fichiers du dépôt par index.html, manifest.webmanifest, sw.js et icon.svg.
+Cette version reprend ATHLETIX V6 et ne modifie que le chronomètre : volume de sonnerie réglable de 1 à 10, test de sonnerie, niveau 5 par défaut et mémorisation locale du réglage. Le cache PWA est renouvelé pour charger la mise à jour. Toutes les autres fonctions V6 sont conservées.
 
-Les données sont conservées sous la clé locale athletix_v1_store : ne vide pas le stockage du navigateur et exporte une sauvegarde JSON avant mise à jour.
-
-Cette version reste gratuite et fonctionne hors ligne après chargement. Elle ne contient PAS encore le pont Android natif Health Connect : l'accès direct à RENPHO/Health Connect nécessite une application Android compilée et testée séparément. L'analyse corporelle prépare les deux dernières mesures pour les copier dans ChatGPT ; aucun appel API payant n'est effectué.
+Installation : remplacer les fichiers du dépôt GitHub Pages par le contenu de cette archive. Les données sportives locales ne sont pas incluses dans cette archive et restent sur l’appareil tant que les données du site ne sont pas effacées.
