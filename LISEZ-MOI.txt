@@ -1,6 +1,7 @@
-ATHLETIX V5.2 — diagnostic et correction Progression mobile
+ATHLETIX V6 – version web installable (PWA)
 
-Remplacer dans le dépôt GitHub : index.html, sw.js, manifest.webmanifest, icon.svg.
-Ne pas effacer les données du navigateur, ne pas désinstaller l'application.
-Cette version conserve la clé de stockage athletix_v1_store.
-Les analyses sont désormais isolées : une erreur dans un graphique ne masque plus les autres blocs. Si une analyse échoue, son message technique est affiché dans cette section.
+Installation GitHub Pages : remplace les fichiers du dépôt par index.html, manifest.webmanifest, sw.js et icon.svg.
+
+Les données sont conservées sous la clé locale athletix_v1_store : ne vide pas le stockage du navigateur et exporte une sauvegarde JSON avant mise à jour.
+
+Cette version reste gratuite et fonctionne hors ligne après chargement. Elle ne contient PAS encore le pont Android natif Health Connect : l'accès direct à RENPHO/Health Connect nécessite une application Android compilée et testée séparément. L'analyse corporelle prépare les deux dernières mesures pour les copier dans ChatGPT ; aucun appel API payant n'est effectué.
